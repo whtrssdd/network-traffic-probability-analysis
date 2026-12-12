@@ -1,0 +1,20 @@
+{
+  "n_observasi": 100,
+  "lambda": 0.48,
+  "mean_empiris": 0.48,
+  "variansi_empiris": 0.2521,
+  "peristiwa": {
+    "A_tepat_1": {
+      "teoretis": 0.297016,
+      "empiris": 0.48
+    },
+    "B_maks_1": {
+      "teoretis": 0.915799,
+      "empiris": 1.0
+    },
+    "C_min_3": {
+      "teoretis": 0.012917,
+      "empiris": 0.0
+    }
+  }
+}

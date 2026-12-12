@@ -1,0 +1,4 @@
+x,Frekuensi_Empiris,Frekuensi_Harapan_Teoretis,PMF_Empiris,PMF_Teoretis,CDF_Empiris,CDF_Teoretis
+0,52,61.8783,0.52,0.618783,0.52,0.618783
+1,48,29.7016,0.48,0.297016,1.0,0.915799
+2,0,7.1284,0.0,0.071284,1.0,0.987083
