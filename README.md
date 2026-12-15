@@ -14,7 +14,6 @@ Repositori dokumentasi **Tugas Besar Mata Kuliah Teori Peluang (CBK2AAB2)** — 
 
 ## 2. Struktur Repositori
 
-    .
     ├── README.md
     ├── requirements.txt
     ├── .gitignore
