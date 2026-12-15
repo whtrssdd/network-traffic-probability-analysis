@@ -89,10 +89,3 @@ Repositori dokumentasi **Tugas Besar Mata Kuliah Teori Peluang (CBK2AAB2)** — 
 
 ### Sorotan Wilayah Peluang Lonjakan Paket
 ![Sorotan Wilayah Anomali](output/figures/03_sorotan_wilayah_anomali.png)
-
----
-
-## 6. Anggota Kelompok
-* **Anggota 1:** [Nama Lengkap - NIM]
-* **Anggota 2:** [Nama Lengkap - NIM]
-* **Anggota 3:** [Nama Lengkap - NIM]
