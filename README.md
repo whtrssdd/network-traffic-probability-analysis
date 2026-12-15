@@ -4,7 +4,7 @@ Repositori dokumentasi **Tugas Besar Mata Kuliah Teori Peluang (CBK2AAB2)** — 
 
 ## 1. Deskripsi Permasalahan & Dataset
 * **Topik:** Pemodelan frekuensi paket jaringan dalam selang waktu tetap untuk menganalisis perilaku trafik normal dan lonjakan trafik (*burst traffic*).
-* **Metode Pengumpulan Data:** Observasi mandiri secara langsung pada antarmuka jaringan perangkat menggunakan modul Python `psutil` (`src/01_rekam_trafik_mandiri.py`).
+* **Sumber & Metode Data:** Observasi mandiri secara langsung pada antarmuka jaringan perangkat menggunakan modul Python `psutil` (`src/01_rekam_trafik_mandiri.py`). Dokumentasi lengkap pengambilan data tersedia pada [`data/raw/README.md`](data/raw/README.md).
 * **Jumlah Observasi & Satuan:** $N = 100$ interval waktu berurutan, masing-masing berdurasi **5 detik** (satuan: jumlah paket masuk + keluar per 5 detik).
 * **Ruang Sampel ($\Omega$):** $\{0, 1, 2, 3, \dots\}$
 * **Peubah Acak ($X$):** Banyaknya total paket jaringan yang tercatat dalam satu interval waktu 5 detik (**Peubah Acak Diskret**).
@@ -14,12 +14,13 @@ Repositori dokumentasi **Tugas Besar Mata Kuliah Teori Peluang (CBK2AAB2)** — 
 
 ## 2. Struktur Repositori
 
-    network-traffic-probability-analysis/
+    .
     ├── README.md
     ├── requirements.txt
     ├── .gitignore
     ├── data/
     │   ├── raw/
+    │   │   ├── README.md
     │   │   └── trafik_jaringan_mandiri.csv
     │   └── processed/
     │       └── sample_100_observasi.csv
@@ -73,8 +74,8 @@ Repositori dokumentasi **Tugas Besar Mata Kuliah Teori Peluang (CBK2AAB2)** — 
 
 ### C. Uji Kecocokan Model (*Chi-Square Goodness-of-Fit*) & Interpretasi
 * **Hasil Uji Chi-Square:** $\chi^2 = 669{,}5691$ ($15$ kelompok *bin*, $\text{p-value} = 0{,}0000 < 0{,}05$).
-* **Interpretasi Kontekstual:** Secara empiris, terdapat penyimpangan signifikan dari distribusi Poisson murni karena fenomena ***overdispersion*** ($\text{Var}_{\text{empiris}} = 8175{,}6566 \gg \lambda = 55{,}80$). Pada jaringan nyata, $72\%$ interval berada pada kondisi trafik rendah ($X \le 55$), sementara sisanya dipengaruhi oleh *burst traffic* (lonjakan paket mendadak akibat sinkronisasi latar belakang/unduhan singkat) yang menarik nilai rata-rata dan memperbesar simpangan baku.
-* **Arsip Lengkap:** Tabel PMF/CDF lengkap serta 100 data mentah tersedia pada [`output/tables/ringkasan_analisis_teori_peluang.xlsx`](output/tables/ringkasan_analisis_teori_peluang.xlsx).
+* **Interpretasi Kontekstual:** Secara empiris, terdapat penyimpangan signifikan dari distribusi Poisson murni karena fenomena ***overdispersion*** ($\text{Var}_{\text{empiris}} = 8175{,}6566 \gg \lambda = 55{,}80$). Pada jaringan nyata, $72\%$ interval berada pada kondisi trafik rendah ($X \le 55$), sementara sisanya dipengaruhi oleh *burst traffic* (lonjakan paket mendadak akibat sinkronisasi latar belakang atau unduhan singkat) yang menarik nilai rata-rata dan memperbesar simpangan baku.
+* **Arsip Lengkap:** Tabel PMF/CDF lengkap serta 100 data observasi tersedia pada [`output/tables/ringkasan_analisis_teori_peluang.xlsx`](output/tables/ringkasan_analisis_teori_peluang.xlsx).
 
 ---
 
