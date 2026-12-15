@@ -1,20 +1,20 @@
 {
   "n_observasi": 100,
-  "lambda": 0.48,
-  "mean_empiris": 0.48,
-  "variansi_empiris": 0.2521,
+  "lambda": 55.8,
+  "mean_empiris": 55.8,
+  "variansi_empiris": 8175.6566,
   "peristiwa": {
-    "A_tepat_1": {
-      "teoretis": 0.297016,
-      "empiris": 0.48
+    "A_tepat_56": {
+      "teoretis": 0.053213,
+      "empiris": 0.02
     },
-    "B_maks_1": {
-      "teoretis": 0.915799,
-      "empiris": 1.0
+    "B_maks_55": {
+      "teoretis": 0.492892,
+      "empiris": 0.72
     },
-    "C_min_3": {
-      "teoretis": 0.012917,
-      "empiris": 0.0
+    "C_min_58": {
+      "teoretis": 0.401803,
+      "empiris": 0.25
     }
   }
 }
