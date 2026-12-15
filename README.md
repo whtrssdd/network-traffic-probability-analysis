@@ -3,28 +3,28 @@
 Repositori dokumentasi **Tugas Besar Mata Kuliah Teori Peluang (CBK2AAB2)** — Program Studi S-1 Teknologi Informasi, Telkom University.
 
 ## 1. Deskripsi Permasalahan & Dataset
-* **Topik:** Pemodelan perilaku trafik jaringan menggunakan pendekatan probabilistik untuk membandingkan distribusi empiris hasil pengamatan dengan model teoretis.
-* **Sumber Dataset:** [Network Traffic Anomaly Detection Dataset (Kaggle)](https://www.kaggle.com/datasets/ziya07/network-traffic-anomaly-detection-dataset)
-* **Jumlah Observasi:** $N = 100$ sampel acak (*Simple Random Sampling*, `random_state=42`).
+* **Topik:** Pemodelan frekuensi paket jaringan dalam selang waktu tetap untuk menganalisis perilaku trafik normal dan lonjakan trafik (*burst traffic*).
+* **Metode Pengumpulan Data:** Observasi mandiri secara langsung pada antarmuka jaringan perangkat menggunakan modul Python `psutil` (`src/01_rekam_trafik_mandiri.py`).
+* **Jumlah Observasi & Satuan:** $N = 100$ interval waktu berurutan, masing-masing berdurasi **5 detik** (satuan: jumlah paket masuk + keluar per 5 detik).
 * **Ruang Sampel ($\Omega$):** $\{0, 1, 2, 3, \dots\}$
-* **Peubah Acak ($X$):** Nilai fitur ukuran/cacah paket ternormalisasi (`packet_size`) pada setiap observasi trafik (**Peubah Acak Diskret**).
-* **Model Teoretis:** Distribusi Poisson $X \sim \text{Poisson}(\lambda)$ dengan estimasi parameter $\lambda = 0{,}48$.
+* **Peubah Acak ($X$):** Banyaknya total paket jaringan yang tercatat dalam satu interval waktu 5 detik (**Peubah Acak Diskret**).
+* **Model Teoretis:** Distribusi Poisson $X \sim \text{Poisson}(\lambda)$ dengan estimasi parameter $\lambda = 55{,}80$ paket per 5 detik.
 
 ---
 
 ## 2. Struktur Repositori
 
-    tubes-teori-peluang-network-traffic/
+    network-traffic-probability-analysis/
     ├── README.md
     ├── requirements.txt
     ├── .gitignore
     ├── data/
     │   ├── raw/
-    │   │   └── README.md
+    │   │   └── trafik_jaringan_mandiri.csv
     │   └── processed/
     │       └── sample_100_observasi.csv
     ├── src/
-    │   ├── 01_sampling_data.py
+    │   ├── 01_rekam_trafik_mandiri.py
     │   └── 02_analisis_peluang.py
     └── output/
         ├── figures/
@@ -44,11 +44,11 @@ Repositori dokumentasi **Tugas Besar Mata Kuliah Teori Peluang (CBK2AAB2)** — 
 
        pip install -r requirements.txt
 
-2. Letakkan file `.csv` dari Kaggle ke folder `data/raw/`, lalu jalankan pengambilan 100 sampel acak:
+2. Rekam 100 observasi trafik jaringan (interval 5 detik):
 
-       python src/01_sampling_data.py
+       python src/01_rekam_trafik_mandiri.py
 
-3. Jalankan perhitungan peluang dan pembuatan grafik:
+3. Hitung distribusi peluang (PMF, CDF, Mean, Variansi, Uji Chi-Square) dan hasilkan grafik:
 
        python src/02_analisis_peluang.py
 
@@ -57,28 +57,24 @@ Repositori dokumentasi **Tugas Besar Mata Kuliah Teori Peluang (CBK2AAB2)** — 
 ## 4. Ringkasan Hasil Perhitungan
 
 ### A. Parameter & Ukuran Numerik
-| Komponen | Nilai Teoretis ($\text{Poisson}(0{,}48)$) | Nilai Empiris ($N = 100$) |
+| Komponen | Nilai Teoretis ($\text{Poisson}(55{,}80)$) | Nilai Empiris ($N = 100$) |
 | :--- | :---: | :---: |
-| **Parameter ($\lambda$)** | $0{,}4800$ | $0{,}4800$ |
-| **Mean / Nilai Harapan $E(X)$** | $0{,}4800$ | $0{,}4800$ |
-| **Variansi $\text{Var}(X)$** | $0{,}4800$ | $0{,}2521$ |
-| **Simpangan Baku ($\sigma$)** | $0{,}6928$ | $0{,}5021$ |
+| **Parameter ($\lambda$)** | $55{,}8000$ | $55{,}8000$ |
+| **Mean / Nilai Harapan $E(X)$** | $55{,}8000$ | $55{,}8000$ |
+| **Variansi $\text{Var}(X)$** | $55{,}8000$ | $8175{,}6566$ |
+| **Simpangan Baku ($\sigma$)** | $7{,}4699$ | $90{,}4193$ |
 
 ### B. Peluang Peristiwa yang Ditetapkan
 | Peristiwa | Notasi | Peluang Teoretis | Peluang Empiris |
 | :--- | :---: | :---: | :---: |
-| **Peristiwa A** (Tepat $1$) | $P(X = 1)$ | $0{,}297016$ ($29{,}70\%$) | $0{,}480000$ ($48{,}00\%$) |
-| **Peristiwa B** (Paling banyak $1$) | $P(X \le 1)$ | $0{,}915799$ ($91{,}58\%$) | $1{,}000000$ ($100{,}00\%$) |
-| **Peristiwa C** (Minimal $3$ / ambang lonjakan) | $P(X \ge 3)$ | $0{,}012917$ ($1{,}29\%$) | $0{,}000000$ ($0{,}00\%$) |
+| **Peristiwa A** (Tepat $56$ paket) | $P(X = 56)$ | $0{,}053213$ ($5{,}32\%$) | $0{,}020000$ ($2{,}00\%$) |
+| **Peristiwa B** (Paling banyak $55$ paket) | $P(X \le 55)$ | $0{,}492892$ ($49{,}29\%$) | $0{,}720000$ ($72{,}00\%$) |
+| **Peristiwa C** (Minimal $58$ paket / ambang lonjakan) | $P(X \ge 58)$ | $0{,}401803$ ($40{,}18\%$) | $0{,}250000$ ($25{,}00\%$) |
 
-### C. Tabel Distribusi PMF & CDF
-| $x$ | Frekuensi Empiris | Frekuensi Harapan | PMF Empiris | PMF Teoretis | CDF Empiris | CDF Teoretis |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **0** | $52$ | $61{,}8783$ | $0{,}520000$ | $0{,}618783$ | $0{,}520000$ | $0{,}618783$ |
-| **1** | $48$ | $29{,}7016$ | $0{,}480000$ | $0{,}297016$ | $1{,}000000$ | $0{,}915799$ |
-| **2** | $0$ | $7{,}1284$ | $0{,}000000$ | $0{,}071284$ | $1{,}000000$ | $0{,}987083$ |
-
-File lengkap tersedia pada [`output/tables/ringkasan_analisis_teori_peluang.xlsx`](output/tables/ringkasan_analisis_teori_peluang.xlsx) dan [`output/tables/tabel_distribusi_pmf_cdf.csv`](output/tables/tabel_distribusi_pmf_cdf.csv).
+### C. Uji Kecocokan Model (*Chi-Square Goodness-of-Fit*) & Interpretasi
+* **Hasil Uji Chi-Square:** $\chi^2 = 669{,}5691$ ($15$ kelompok *bin*, $\text{p-value} = 0{,}0000 < 0{,}05$).
+* **Interpretasi Kontekstual:** Secara empiris, terdapat penyimpangan signifikan dari distribusi Poisson murni karena fenomena ***overdispersion*** ($\text{Var}_{\text{empiris}} = 8175{,}6566 \gg \lambda = 55{,}80$). Pada jaringan nyata, $72\%$ interval berada pada kondisi trafik rendah ($X \le 55$), sementara sisanya dipengaruhi oleh *burst traffic* (lonjakan paket mendadak akibat sinkronisasi latar belakang/unduhan singkat) yang menarik nilai rata-rata dan memperbesar simpangan baku.
+* **Arsip Lengkap:** Tabel PMF/CDF lengkap serta 100 data mentah tersedia pada [`output/tables/ringkasan_analisis_teori_peluang.xlsx`](output/tables/ringkasan_analisis_teori_peluang.xlsx).
 
 ---
 
@@ -90,5 +86,12 @@ File lengkap tersedia pada [`output/tables/ringkasan_analisis_teori_peluang.xlsx
 ### Perbandingan CDF Empiris vs. Teoretis
 ![CDF Empiris vs Teoretis](output/figures/02_cdf_empiris_vs_teoretis.png)
 
-### Sorotan Wilayah Peluang Anomali
+### Sorotan Wilayah Peluang Lonjakan Paket
 ![Sorotan Wilayah Anomali](output/figures/03_sorotan_wilayah_anomali.png)
+
+---
+
+## 6. Anggota Kelompok
+* **Anggota 1:** [Nama Lengkap - NIM]
+* **Anggota 2:** [Nama Lengkap - NIM]
+* **Anggota 3:** [Nama Lengkap - NIM]
