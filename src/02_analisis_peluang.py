@@ -5,6 +5,7 @@ import sys
 import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
+from matplotlib.ticker import MaxNLocator
 from scipy import stats
 
 INPUT_CSV = os.path.join("data", "processed", "sample_100_observasi.csv")
@@ -52,7 +53,7 @@ def hitung_uji_chisquare_poisson(data: np.ndarray, lam: float):
 
 def main():
     if not os.path.exists(INPUT_CSV):
-        print(f"File {INPUT_CSV} belum ada. Jalankan src/01_sampling_data.py terlebih dahulu.")
+        print(f"File {INPUT_CSV} belum ada. Jalankan skrip pengumpulan data terlebih dahulu.")
         sys.exit(1)
 
     os.makedirs(FIG_DIR, exist_ok=True)
@@ -125,6 +126,8 @@ def main():
         {"Komponen": "Mean Empiris", "Nilai": round(mean_empiris, 4)},
         {"Komponen": "Variansi Teoretis", "Nilai": round(var_teoretis, 4)},
         {"Komponen": "Variansi Empiris", "Nilai": round(var_empiris, 4)},
+        {"Komponen": "Simpangan Baku Teoretis", "Nilai": round(std_teoretis, 4)},
+        {"Komponen": "Simpangan Baku Empiris", "Nilai": round(std_empiris, 4)},
         {"Komponen": f"P(X = {k_tepat}) Teoretis", "Nilai": round(p_A_teo, 6)},
         {"Komponen": f"P(X = {k_tepat}) Empiris", "Nilai": round(p_A_emp, 6)},
         {"Komponen": f"P(X <= {k_maks}) Teoretis", "Nilai": round(p_B_teo, 6)},
@@ -155,12 +158,12 @@ def main():
     plt.style.use("seaborn-v0_8-whitegrid")
 
     fig, ax = plt.subplots(figsize=(9, 5), dpi=300)
-    ax.bar(df_dist["x"], df_dist["PMF_Empiris"], width=0.6, color="#4C72B0", alpha=0.75, edgecolor="#2B4C7E", label="PMF Empiris")
-    ax.plot(df_dist["x"], df_dist["PMF_Teoretis"], color="#DD5144", marker="o", linewidth=2.2, label=f"PMF Teoretis ($\\lambda = {lam:.2f}$)")
+    ax.bar(df_dist["x"], df_dist["PMF_Empiris"], width=0.8, color="#4C72B0", alpha=0.75, label="PMF Empiris")
+    ax.plot(df_dist["x"], df_dist["PMF_Teoretis"], color="#DD5144", linewidth=2.2, label=f"PMF Teoretis ($\\lambda = {lam:.2f}$)")
     ax.set_title("PMF Empiris vs Teoretis Poisson", fontsize=12, fontweight="bold")
-    ax.set_xlabel("x")
+    ax.set_xlabel("Jumlah Paket per 5 Detik (x)")
     ax.set_ylabel("P(X = x)")
-    ax.set_xticks(df_dist["x"])
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=12))
     ax.legend()
     plt.tight_layout()
     plt.savefig(os.path.join(FIG_DIR, "01_pmf_empiris_vs_teoretis.png"))
@@ -170,9 +173,9 @@ def main():
     ax.step(df_dist["x"], df_dist["CDF_Empiris"], where="post", color="#4C72B0", linewidth=2.2, label="CDF Empiris")
     ax.step(df_dist["x"], df_dist["CDF_Teoretis"], where="post", color="#DD5144", linestyle="--", linewidth=2.2, label=f"CDF Teoretis ($\\lambda = {lam:.2f}$)")
     ax.set_title("CDF Empiris vs Teoretis Poisson", fontsize=12, fontweight="bold")
-    ax.set_xlabel("x")
+    ax.set_xlabel("Jumlah Paket per 5 Detik (x)")
     ax.set_ylabel("F(x) = P(X <= x)")
-    ax.set_xticks(df_dist["x"])
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=12))
     ax.set_ylim(0, 1.05)
     ax.legend(loc="lower right")
     plt.tight_layout()
@@ -180,14 +183,15 @@ def main():
     plt.close(fig)
 
     fig, ax = plt.subplots(figsize=(9, 5), dpi=300)
-    colors = ["#D9534F" if val >= k_min else "#8FAADC" for val in df_dist["x"]]
-    ax.bar(df_dist["x"], df_dist["PMF_Teoretis"], color=colors, edgecolor="#333333", width=0.6)
+    x_zoom = df_dist[df_dist["x"] <= max(k_min + 2, int(lam + 4 * std_teoretis))]
+    colors = ["#D9534F" if val >= k_min else "#8FAADC" for val in x_zoom["x"]]
+    ax.bar(x_zoom["x"], x_zoom["PMF_Teoretis"], color=colors, edgecolor="#333333", width=0.7)
     ax.axvline(x=lam, color="#2E7D32", linestyle="--", linewidth=1.8, label=f"Mean $\\lambda = {lam:.2f}$")
     ax.axvline(x=k_min - 0.5, color="#B71C1C", linestyle=":", linewidth=1.8, label=f"Ambang $X \\geq {k_min}$")
     ax.set_title(f"Wilayah Peristiwa P(X >= {k_min}) = {p_C_teo*100:.2f}%", fontsize=11, fontweight="bold")
-    ax.set_xlabel("x")
+    ax.set_xlabel("Jumlah Paket per 5 Detik (x)")
     ax.set_ylabel("P(X = x)")
-    ax.set_xticks(df_dist["x"])
+    ax.xaxis.set_major_locator(MaxNLocator(integer=True, nbins=12))
     ax.legend()
     plt.tight_layout()
     plt.savefig(os.path.join(FIG_DIR, "03_sorotan_wilayah_anomali.png"))
